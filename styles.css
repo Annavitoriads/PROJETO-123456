@@ -1,0 +1,98 @@
+:root {
+    --primary-color: #1E59C7;
+    --secondary-color: #4D8EFF;
+    --background-color: #F0F2F5; /* Cinza claro suave */
+    --text-color: #333;
+    --card-background: #FFFFFF;
+    --shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    --radius-lg: 20px;
+    --radius-md: 12px;
+    --transition-speed: 0.3s ease-in-out;
+}
+
+/* Animações de Tela */
+@keyframes slideInFromRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+@keyframes slideOutToLeft {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(-100%); opacity: 0; }
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden; /* Evita a barra de rolagem horizontal durante a transição */
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    transition: transform 0.4s ease-in-out, opacity 0.4s ease-in-out;
+    z-index: 1;
+    will-change: transform, opacity;
+    padding-bottom: 80px;
+    /* Remova a linha `box-sizing: border-box;` daqui */
+}
+
+.screen.active {
+    display: flex;
+    animation: slideInFromRight 0.4s forwards;
+    z-index: 2;
+}
+
+.screen.leaving {
+    animation: slideOutToLeft 0.4s forwards;
+}
+
+/* Outros estilos como .main-header, .nav-item, etc. com aprimoramentos visuais */
+.nav-item {
+    position: relative;
+}
+
+.nav-item::before {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%); /* Esta linha está correta aqui */
+    width: 0;
+    height: 3px;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease-in-out;
+}
+
+.nav-item.active::before {
+    width: 80%;
+}
+
+.disease-card, .ar-button {
+    transition: var(--transition-speed);
+    transform: scale(1);
+}
+
+.disease-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.disease-card:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.ar-button:active {
+    transform: scale(0.95);
+}
