@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Duodeno+ Saúde</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --primary-color: #0077cc;
+      --background-color: #f4f6f9;
+      --text-color: #333;
+      --card-background: #fff;
+      --radius: 8px;
+      --shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background: var(--background-color);
+      color: var(--text-color);
+    }
+    header {
+      background: var(--primary-color);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    section {
+      padding: 20px;
+    }
+    .hidden { display: none; }
+    .card {
+      background: var(--card-background);
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    input, select, textarea {
+      padding: 10px;
+      margin: 10px 0;
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: var(--radius);
+    }
+    button {
+      padding: 10px;
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+    nav {
+      display: flex;
+      justify-content: space-around;
+      background: #eee;
+      padding: 10px;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+    }
+    nav button {
+      background: none;
+      color: var(--primary-color);
+      font-weight: bold;
+    }
+    img {
+      max-width: 100%;
+      border-radius: var(--radius);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Duodeno+ Saúde</h1>
+    <p>Seu guia para saúde gastrointestinal</p>
+  </header>
+
+  <section id="login">
+    <h2>Bem-vindo de volta</h2>
+    <input type="text" id="user" placeholder="Usuário" />
+    <input type="password" id="pass" placeholder="Senha" />
+    <button onclick="login()">Entrar</button>
+    <p><a href="#" onclick="cadastro()">Cadastre-se</a></p>
+  </section>
+
+  <section id="cadastro" class="hidden">
+    <h2>Cadastro</h2>
+    <input type="text" id="newuser" placeholder="Novo usuário" />
+    <input type="password" id="newpass" placeholder="Nova senha" />
+    <button onclick="registrar()">Registrar</button>
+  </section>
+
+  <nav id="menu" class="hidden">
+    <button onclick="show('duodeno')">Duodeno 3D</button>
+    <button onclick="show('doencas')">Doenças</button>
+    <button onclick="show('calendario')">Calendário</button>
+    <button onclick="show('agendamento')">Agendar</button>
+    <button onclick="ativarNotificacao()">🔔</button>
+  </nav>
+
+  <section id="duodeno" class="hidden card">
+    <h2>Duodeno 3D</h2>
+    <img src="Significado de duode.png" alt="Duodeno saudável" width="400"/>
+    <button onclick="document.getElementById('inflamado').classList.toggle('hidden')">Ver inflamado</button>
+    <div id="inflamado" class="hidden">
+      <img src="DUODENITIS (INFLAMAC.png" alt="Duodeno inflamado" />
+      <img src="2.jpg" alt="Duodeno saudável" width="400"/>
+      <img src="istockphoto-1362293372-612x612.jpg" alt="Duodeno saudável" width="400"/>
+      <img src="intestino-delgado.jpg" alt="Duodeno saudável" width="400"/>
+    </div>
+    <p><strong>Duodeno saudável:</strong> O duodeno é a primeira parte do intestino delgado, desempenhando papel essencial na digestão dos alimentos.</p>
+  </section>
+
+<section id="doencas" class="hidden card">
+  <h2>Doenças & Prevenções</h2>
+  <ul style="list-style: none; padding-left: 0;">
+    <li>
+      <button onclick="toggleExplicacao('ulcera')" style="width: 100%; text-align: left;">🔴 Úlcera duodenal</button>
+      <div id="ulcera" class="hidden">
+        <p><strong>O que é:</strong> Ferida na parede do duodeno causada por excesso de ácido ou infecção por H. pylori.</p>
+        <p><strong>Sintomas:</strong> Dor abdominal intensa, principalmente em jejum, náusea, sensação de queimação.</p>
+        <p><strong>Prevenção:</strong> Evitar uso excessivo de anti-inflamatórios, reduzir o estresse, alimentação equilibrada.</p>
+      </div>
+    </li>
+    <li>
+      <button onclick="toggleExplicacao('inflamacao')" style="width: 100%; text-align: left;">🟠 Inflamação crônica</button>
+      <div id="inflamacao" class="hidden">
+        <p><strong>O que é:</strong> Inflamação persistente no duodeno, geralmente associada a doenças autoimunes ou irritações contínuas.</p>
+        <p><strong>Sintomas:</strong> Dor leve constante, desconforto após refeições, alterações intestinais.</p>
+        <p><strong>Prevenção:</strong> Controle de doenças de base, evitar alimentos irritantes, acompanhamento médico regular.</p>
+      </div>
+    </li>
+    <li>
+      <button onclick="toggleExplicacao('estomago')" style="width: 100%; text-align: left;">🟢 Doenças relacionadas ao estômago</button>
+      <div id="estomago" class="hidden">
+        <p><strong>O que é:</strong> Gastrite, refluxo e outras condições que afetam o estômago e podem impactar o duodeno.</p>
+        <p><strong>Sintomas:</strong> Azia, dor epigástrica, sensação de estômago cheio.</p>
+        <p><strong>Prevenção:</strong> Evitar alimentos gordurosos, parar de fumar, reduzir consumo de álcool.</p>
+      </div>
+    </li>
+  </ul>
+</section>
+
+ <section id="calendario" class="hidden card">
+  <h2>📆 Calendário de Saúde</h2>
+
+  <p>Escolha uma data especial para cuidar de você:</p>
+  <input type="date" onchange="mostrarMensagemSaude()" />
+
+  <div id="mensagemSaude" style="margin-top: 15px; font-style: italic; color: #0077cc;"></div>
+
+  <div style="margin-top: 20px;">
+    <h3>💡 Dicas do Mês</h3>
+    <ul style="list-style: none; padding-left: 0;">
+      <li style="margin-bottom: 10px;">🩺 <strong>Check-up anual:</strong> Ideal para manter tudo em dia!</li>
+      <li style="margin-bottom: 10px;">🧪 <strong>Exames gastrointestinais:</strong> Cuide do seu duodeno com carinho.</li>
+      <li style="margin-bottom: 10px;">💉 <strong>Vacinação:</strong> Proteção é prevenção!</li>
+    </ul>
+  </div>
+<div id="assistenteBotao" style="position: fixed; bottom: 80px; right: 20px;">
+  <button onclick="abrirAssistente()" style="background: #0077cc; color: white; border-radius: 50%; width: 60px; height: 60px; font-size: 24px;">🤖</button>
+</div>
+<div id="assistenteJanela" class="hidden card" style="position: fixed; bottom: 150px; right: 20px; width: 300px; max-height: 400px; overflow-y: auto; background: white; box-shadow: 0 0 10px rgba(0,0,0,0.2); border-radius: 8px; padding: 10px;">
+  <h3>Assistente Duodeno+</h3>
+  <div id="assistenteMensagens" style="font-size: 14px;"></div>
+  <input type="text" id="assistenteInput" placeholder="Digite sua dúvida..." style="width: 100%; margin-top: 10px;" onkeydown="if(event.key==='Enter'){responderAssistente();}" />
+</div>
+  <div style="margin-top: 20px; background: #e0f7fa; padding: 15px; border-radius: 8px;">
+    <h4>🌟 Frase do dia:</h4>
+    <p id="fraseSaude" style="margin: 0;">"Saúde não é tudo, mas sem ela o resto é nada." – Schopenhauer</p>
+  </div>
+</section>
+  <section id="formulario" class="hidden card">
+    <h2>Formulário de Saúde</h2>
+    <form onsubmit="event.preventDefault(); alert('Formulário enviado!');">
+      <label>Nome:</label>
+      <input type="text" required />
+      <label>Idade:</label>
+      <input type="number" required />
+      <label>Data do exame:</label>
+      <input type="date" required />
+      <label>Sintomas:</label>
+      <select>
+        <option>Nenhum</option>
+        <option>Dor abdominal</option>
+        <option>Azia</option>
+        <option>Náusea</option>
+      </select>
+      <label>Observações:</label>
+      <textarea rows="4"></textarea>
+      <button type="submit">Enviar</button>
+    </form>
+  </section>
+
+  <section id="agendamento" class="hidden card">
+    <h2>Agendar Avaliação</h2>
+    <form onsubmit="agendar(event)">
+      <label>Nome:</label>
+      <input type="text" id="nomeAgendamento" required />
+      <label>Data da avaliação:</label>
+      <input type="date" id="dataAgendamento" required />
+      <label>Horário:</label>
+      <input type="time" id="horaAgendamento" required />
+      <button type="submit">Agendar</button>
+    </form>
+  </section>
+
+  <script>
+    let users = { admin: "1234" };
+
+    function login() {
+      const user = document.getElementById("user").value;
+      const pass = document.getElementById("pass").value;
+      if (users[user] === pass) {
+        document.getElementById("login").classList.add("hidden");
+        document.getElementById("menu").classList.remove("hidden");
+        show("duodeno");
+      } else {
+        alert("Usuário ou senha incorretos.");
+      }
+    }
+
+    function cadastro() {
+      document.getElementById("login").classList.add("hidden");
+      document.getElementById("cadastro").classList.remove("hidden");
+    }
+
+    function registrar() {
+      const newuser = document.getElementById("newuser").value;
+      const newpass = document.getElementById("newpass").value;
+      users[newuser] = newpass;
+      alert("Cadastro realizado com sucesso!");
+      document.getElementById("cadastro").classList.add("hidden");
+      document.getElementById("login").classList.remove("hidden");
+    }
+
+    function show(id) {
+      ["duodeno", "doencas", "calendario", "formulario", "agendamento"].forEach(s => {
+        document.getElementById(s).classList.add("hidden");
+      });
+      document.getElementById(id).classList.remove("hidden");
+    }
+
+    function ativarNotificacao() {
+      Notification.requestPermission().then(permission => {
+        if (permission === "granted") {
+          new Notification("Duodeno+ Saúde", {
+            body: "Lembrete: seu check-up está marcado para amanhã!",
+            icon: "icon-192.png"
+          });
+        }
+      });
+    }
+
+    function agendar(event) {
+      event.preventDefault();
+      const nome = document.getElementById("nomeAgendamento").value;
+      const data = document.getElementById("dataAgendamento").value;
+      const hora = document.getElementById("horaAgendamento").value;
+
+      alert("Avaliação agendada com sucesso!");
+
+           if ("Notification" in window) {
+        Notification.requestPermission().then(permission => {
+          if (permission === "granted") {
+            new Notification("Duodeno+ Saúde", {
+              body: `Olá ${nome}, sua avaliação está marcada para ${data} às ${hora}.`,
+              icon: "icon-192.png"
+            });
+          }
+        });
+      }
+    }
+
+    // Registro do Service Worker (corrigido para GitHub Pages)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js')
+          .then(registration => {
+            console.log('Service Worker registrado com sucesso:', registration.scope);
+          })
+          .catch(error => {
+            console.log('Falha no registro do Service Worker:', error);
+          });
+      });
+    }
+
+    // Prompt de instalação (opcional)
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault(); // Impede o prompt automático
+      // Você pode salvar o evento para mostrar depois, se quiser
+    });
+    function toggleExplicacao(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle("hidden");
+}
+function mostrarMensagemSaude() {
+  const frases = [
+    "Hoje é um ótimo dia para cuidar de você! 💙",
+    "Seu corpo é seu templo — trate-o com amor. 🧘‍♀️",
+    "Prevenir é sempre melhor do que remediar! 🩺",
+    "Um passo por dia já é progresso. 🚶‍♂️",
+    "Você merece saúde e bem-estar. 🌿"
+  ];
+  const mensagem = frases[Math.floor(Math.random() * frases.length)];
+  document.getElementById("mensagemSaude").textContent = mensagem;
+}
+function abrirAssistente() {
+  const janela = document.getElementById("assistenteJanela");
+  janela.classList.toggle("hidden");
+}
+
+function responderAssistente() {
+  const input = document.getElementById("assistenteInput");
+  const mensagens = document.getElementById("assistenteMensagens");
+  const pergunta = input.value.trim();
+  if (!pergunta) return;
+
+  mensagens.innerHTML += `<p><strong>Você:</strong> ${pergunta}</p>`;
+
+  let resposta = "Desculpe, ainda estou aprendendo sobre isso.";
+
+  if (pergunta.toLowerCase().includes("duodeno")) {
+    resposta = "O duodeno é a primeira parte do intestino delgado, essencial na digestão. Quer saber sobre doenças ou exames?";
+  } else if (pergunta.toLowerCase().includes("exame")) {
+    resposta = "Exames como endoscopia ou ultrassom podem ajudar a avaliar o duodeno. Consulte um gastroenterologista.";
+  } else if (pergunta.toLowerCase().includes("sintoma")) {
+    resposta = "Sintomas comuns incluem dor abdominal, azia, náusea. Se persistirem, procure um médico.";
+  } else if (pergunta.toLowerCase().includes("vacina")) {
+    resposta = "Vacinas ajudam a prevenir infecções que podem afetar o sistema digestivo. Mantenha seu calendário em dia!";
+  }
+
+  mensagens.innerHTML += `<p><strong>Assistente:</strong> ${resposta}</p>`;
+  input.value = "";
+}
+  </script>
+</body>
+</html>
